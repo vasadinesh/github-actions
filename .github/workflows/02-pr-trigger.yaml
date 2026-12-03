@@ -6,7 +6,7 @@ jobs:
   say-hello:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v2
-      - name: Print Hello World
-        run: echo "Hello, World!"
+      - name: Event trigger full data
+        run: 
+         cat "$GITHUB_EVENT-PATH"
+         echo "The action was: $(jq -r '.action' "$GITHUB_EVENT-PATH")"
