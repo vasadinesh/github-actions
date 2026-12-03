@@ -14,7 +14,7 @@
 
 
 
-name: PR trigger
+name: PR triggers
 
 on:
   pull_request:
