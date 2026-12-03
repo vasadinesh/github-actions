@@ -1,26 +1,31 @@
-# name: Hello World Workflow
-# on:
+# name: PR trigger
+# # triggers
+# on: 
 #   pull_request:
 #     types: [opened, reopened]
-# jobs:
-#   say-hello:
-#     runs-on: ubuntu-latest
+# jobs: # stages
+#   my-job: # stage
+#     runs-on: ubuntu-latest # agent, ubuntu-latest is github hosted runner
 #     steps:
-#       - name: Event trigger full data
-#         run: 
-#          cat "$GITHUB_EVENT-PATH"
-#          echo "The action was: $(jq -r '.action' "$GITHUB_EVENT-PATH")"
+#       - name: event triggered data
+#         run: |
+#           cat "$GITHUB_EVENT_PATH"
+#           echo "The action was: $(jq -r '.action' "$GITHUB_EVENT_PATH")"
+
+
 
 name: PR trigger
-# triggers
-on: 
+
+on:
   pull_request:
     types: [opened, reopened]
-jobs: # stages
-  my-job: # stage
-    runs-on: ubuntu-latest # agent, ubuntu-latest is github hosted runner
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+
     steps:
-      - name: event triggered data
+      - name: Event trigger full data
         run: |
           cat "$GITHUB_EVENT_PATH"
           echo "The action was: $(jq -r '.action' "$GITHUB_EVENT_PATH")"
