@@ -1,0 +1,17 @@
+name: contex
+on:
+  push:
+env:
+  project: "roboshop"
+  component: "catalogue"
+  environment: "dev"
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print env variables
+        run: |
+         echo "Project: $project"
+         echo "Component: $component"
+
+      
