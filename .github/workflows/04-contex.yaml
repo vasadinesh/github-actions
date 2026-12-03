@@ -14,4 +14,9 @@ jobs:
          echo "Project: $project"
          echo "Component: $component"
 
+      - name: Write GitHub context to log
+        env:
+          GITHUB_CONTEXT: ${{ toJSON(github) }}
+        run: echo "$GITHUB_CONTEXT"
+
       
