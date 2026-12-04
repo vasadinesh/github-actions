@@ -25,4 +25,20 @@ jobs:
 
       - name: List files
         run: ls -la
+
+      - name: read version
+        id: version
+        run: |
+          VERSION=$(jq -r '.version' package.json)
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Print version
+        run: echo "The version is ${{ steps.version.outputs.version }}"
+
+
+      - name: unit-tests
+        run: npm test
+       
+        
+
     
