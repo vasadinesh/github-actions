@@ -1,0 +1,28 @@
+name: nodejs eks feature
+
+on:
+  workflow_call:
+    inputs:
+      project:
+        required: true
+        type: string
+      component:
+        required: true
+        type: string
+
+env:
+  PROJECT: ${{ inputs.project }}
+  COMPONENT: ${{ inputs.component }}
+
+jobs:
+  build-nodejs:
+    runs-on:
+      group: roboshop
+      labels: nodejs
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: List files
+        run: ls -la
+    
