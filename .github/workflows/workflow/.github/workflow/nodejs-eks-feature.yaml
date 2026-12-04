@@ -1,6 +1,17 @@
 name: nodejs eks feature
 
 on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Project name
+        required: true
+        type: string
+      component:
+        description: Component name
+        required: true
+        type: string
+
   workflow_call:
     inputs:
       project:
@@ -26,19 +37,14 @@ jobs:
       - name: List files
         run: ls -la
 
-      - name: read version
+      - name: Read version
         id: version
         run: |
           VERSION=$(jq -r '.version' package.json)
-          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Print version
         run: echo "The version is ${{ steps.version.outputs.version }}"
 
-
-      - name: unit-tests
+      - name: Unit tests
         run: npm test
-       
-        
-
-    
